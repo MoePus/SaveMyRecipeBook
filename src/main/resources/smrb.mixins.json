@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.moepus.savemyrecipebook.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "RecipeBookMixin",
+    "ServerPlaceRecipeMixin",
+    "ServerRecipeBookMixin"
+  ],
+  "client": [
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}
