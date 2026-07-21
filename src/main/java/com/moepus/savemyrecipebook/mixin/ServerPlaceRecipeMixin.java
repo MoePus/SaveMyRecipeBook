@@ -1,17 +1,22 @@
 package com.moepus.savemyrecipebook.mixin;
 
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.recipebook.ServerPlaceRecipe;
 import net.minecraft.stats.ServerRecipeBook;
-import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.Recipe;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Redirect;
 
-@Mixin(value = ServerPlaceRecipe.class, remap = false)
-public class ServerPlaceRecipeMixin {
-    @WrapOperation(method = "recipeClicked", at = @At(value = "INVOKE", target = "Lnet/minecraft/stats/ServerRecipeBook;contains(Lnet/minecraft/world/item/crafting/RecipeHolder;)Z"))
-    public boolean recipeClicked(ServerRecipeBook instance, RecipeHolder<?> recipeHolder, Operation<Boolean> original) {
+@Mixin(ServerPlaceRecipe.class)
+public abstract class ServerPlaceRecipeMixin {
+    @Redirect(
+            method = "recipeClicked",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/stats/ServerRecipeBook;contains(Lnet/minecraft/world/item/crafting/Recipe;)Z"
+            )
+    )
+    private boolean smrb$allowUnknownRecipe(ServerRecipeBook recipeBook, Recipe<?> recipe) {
         return true;
     }
 }
